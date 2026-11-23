@@ -1,0 +1,21 @@
+/* หน้าต่างตั้งค่า (ใช้ร่วมกันทั้งหน้า Home และหน้า Battle) — สร้างโดย js/settings.js */
+#set-modal { z-index: 980; }
+#set-modal .modal-box {
+  width: min(620px, 100%); max-height: 94vh; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #e0b43c #1b1026; display: flex; flex-direction: column; gap: 12px; padding: 22px 24px 20px;
+  background: #14101af2; border: 1px solid var(--line, #8a6d2f); border-radius: 14px; color: var(--text, #f2eee4); font-family: inherit; text-align: left;
+}
+#set-modal h2 { font-size: 22px; }
+#set-modal .row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid #ffffff14; flex-wrap: wrap; }
+#set-modal .lbl { display: flex; flex-direction: column; font-weight: 500; max-width: 280px; }
+#set-modal .lbl small { font-weight: 400; font-size: 12px; color: #9b93a3; }
+#set-modal .ctl { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+#set-modal .seg { display: inline-flex; border: 1px solid var(--line, #8a6d2f); border-radius: 8px; overflow: hidden; }
+#set-modal .seg button { font: inherit; font-size: 14px; color: var(--text, #f2eee4); background: #1b1026; border: 0; padding: 6px 16px; cursor: pointer; transition: background .15s; }
+#set-modal .seg button + button { border-left: 1px solid var(--line, #8a6d2f); }
+#set-modal .seg button:hover { background: #3a2650; }
+#set-modal .seg button.on { background: var(--gold, #e0b43c); color: #1b1026; font-weight: 700; }
+#set-modal input.vol { width: 150px; accent-color: #e0b43c; cursor: pointer; }
+#set-modal .vol-val { min-width: 44px; text-align: right; font-variant-numeric: tabular-nums; color: #e0b43c; font-weight: 700; }
+#set-modal .note { font-size: 12px; color: #8b93a3; }
+#set-modal #set-close { align-self: stretch; text-align: center; }
+@media (max-width: 520px) { #set-modal .lbl { max-width: none; } #set-modal input.vol { width: 120px; } }

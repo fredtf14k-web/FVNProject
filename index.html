@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four Gods — Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/home.css?v=20261123f">
+<link rel="stylesheet" href="css/settings.css?v=20261123f">
+</head>
+<body>
+<!-- ฉากหลัง: อาร์ตเทพทั้ง 4 เป็นแถบตั้ง -->
+<div id="strips" aria-hidden="true">
+  <i style="background-image:url('asset/god_creation.jpg');background-position:50% 20%"></i>
+  <i style="background-image:url('asset/god_life.jpg');background-position:46% 20%"></i>
+  <i style="background-image:url('asset/god_destruction.jpg');background-position:50% 20%"></i>
+  <i style="background-image:url('asset/god_death.jpg');background-position:52% 20%"></i>
+</div>
+<div id="veil"></div>
+
+<main id="home">
+  <header>
+    <h1>Four Gods</h1>
+    <p>เกมการ์ดสี่เทพ · Prototype</p>
+  </header>
+
+  <nav id="menu">
+    <a class="mbtn" href="vn/index.html">
+      <span class="mi">📖</span><span class="mt">Story<small>เนื้อเรื่อง</small></span>
+    </a>
+    <a class="mbtn" href="trial.html">
+      <span class="mi">⚔️</span><span class="mt">Trial<small>โหมดดวลกับบอท</small></span>
+    </a>
+    <a class="mbtn" href="deck.html">
+      <span class="mi">🃏</span><span class="mt">Deck<small>เด็คลิสต์การ์ดทุกใบ</small></span>
+    </a>
+    <button class="mbtn" id="btn-setting" type="button">
+      <span class="mi">⚙️</span><span class="mt">Setting<small>การตั้งค่า</small></span>
+    </button>
+  </nav>
+
+  <footer>v0.1 prototype</footer>
+</main>
+
+<script src="js/sfx.js?v=20261123f"></script>
+<script src="js/music.js?v=20261123f"></script>
+<script src="js/settings.js?v=20261123f"></script>
+<script src="js/home.js?v=20261123f"></script>
+</body>
+</html>
