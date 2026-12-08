@@ -153,6 +153,7 @@ function syncPlayed() {
   });
 }
 function render() {
+  document.body.dataset.pgod = pk('p') || ''; // สีกรอบปุ่ม Action ตามเทพที่ผู้เล่นใช้อยู่ (css: body[data-pgod])
   const tg = targets();
   const canD = S.side === 'p' && !S.busy && canDissolve('p'); // แสดงปุ่มสลายบนฮีโร่ผู้เล่น
   if (!canD) S.arm = null;

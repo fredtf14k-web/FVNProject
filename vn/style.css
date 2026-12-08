@@ -5,6 +5,18 @@ body { background: #0b0a10; color: var(--text); font-family: "Kanit", "Noto Sans
 .hidden { display: none !important; }
 #vn { position: fixed; inset: 0; }
 .screen { position: absolute; inset: 0; }
+/* Cinematic black bars: แถบดำบน-ล่างของฉากเนื้อเรื่อง สไลด์เข้ามาตอนเริ่มตอน · ปรับความสูงที่ --bar (ตั้งเป็น 0px = ปิด) */
+#stage { --bar: clamp(30px, 9vh, 92px); --zoom: 190%; } /* --zoom = ความสูงของภาพตัวละครเทียบกับกรอบ (มากขึ้น = ซูมใกล้ขึ้น เห็นครึ่งตัวบนมากขึ้น) */
+#stage::before, #stage::after { content: ""; position: absolute; left: 0; right: 0; height: var(--bar); background: #000; z-index: 1; transition: transform 1s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
+#stage::before { top: 0; transform: translateY(-101%); }
+#stage::after { bottom: 0; transform: translateY(101%); }
+#stage.cine::before, #stage.cine::after { transform: none; }
+/* ชื่อตอนที่กำลังเล่น อยู่บนแถบดำด้านบนซ้าย ตัวอักษรสีขาว */
+#chtitle { position: absolute; top: 0; left: 22px; height: var(--bar); display: flex; align-items: center; z-index: 5; pointer-events: none; color: #fff; font-size: clamp(14px, 2.3vh, 21px); font-weight: 500; letter-spacing: .6px; white-space: nowrap; opacity: 0; transition: opacity .8s .5s; }
+#stage.cine #chtitle { opacity: 1; }
+/* ละอองสีขาวลอยอิสระ เกิดที่แถบดำล่างแล้วลอยข้ามขึ้นไปในฉาก (วาดด้วย canvas ใน engine.js) · อยู่เหนือแถบดำแต่ใต้ตัวละคร */
+#dust { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; opacity: 0; transition: opacity 1.4s .5s; }
+#stage.cine #dust { opacity: 1; }
 
 /* ---------- ปุ่ม ---------- */
 .vbtn {
@@ -17,32 +29,98 @@ body { background: #0b0a10; color: var(--text); font-family: "Kanit", "Noto Sans
 .vbtn.small { padding: 4px 12px; font-size: 13px; }
 .vbtn.ghost { background: transparent; }
 
-/* ---------- เมนู ---------- */
-#title { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-  background: radial-gradient(ellipse at 50% 30%, #3a2c4a, #0b0a10 70%); }
-#title h1 { font-size: clamp(40px, 8vw, 80px); letter-spacing: 3px; color: var(--gold); text-shadow: 0 4px 24px #000; }
-#title .sub { margin-top: -8px; margin-bottom: 18px; color: #bba; letter-spacing: 4px; }
+.vbtn.gold { background: linear-gradient(180deg, #7a1d17, #4a0f0c); border-color: #d9503f; color: #ffe9b0; font-weight: 700; letter-spacing: .5px; }
+.vbtn.gold:hover:not(:disabled) { background: linear-gradient(180deg, #9b2a22, #5e1510); }
+
+/* ---------- หน้าเลือกตอน (hub) ----------
+   โครงเหมือนหน้าเลือกตอนของเกมเนื้อเรื่องทั่วไป: แถบบน · การ์ดเล่ม · แผงรายชื่อตอน · แถบล่าง
+   พื้นหลังเป็นลายอิฐจากสี (ยังไม่ใช้รูป) */
+#hub { display: flex; flex-direction: column; background:
+  repeating-linear-gradient(0deg, #0000 0 54px, #0000002e 54px 56px),
+  repeating-linear-gradient(90deg, #0000 0 118px, #0000002e 118px 120px),
+  radial-gradient(ellipse at 50% 20%, #3a4048, #20242b 75%); }
+#hub-top { display: flex; align-items: center; gap: 10px; padding: 14px 18px; background: linear-gradient(180deg, #000a, #0000); flex-wrap: wrap; }
+#hub-era { flex: 1; display: flex; align-items: center; justify-content: flex-end; gap: 14px; padding-right: 8px; font-size: 18px; color: #e8dfc8; text-shadow: 0 2px 6px #000; min-width: 0; }
+#hub-era .vsep { width: 1px; height: 26px; background: #ffffff55; flex: none; }
+#next-info { color: #ffe9b0; }
+#hub-books { flex: 1; padding: 6px 22px 0; min-height: 150px; }
+.book { position: relative; width: 150px; height: 190px; padding: 52px 12px 0; text-align: center; border-radius: 6px; border: 1px solid #0008;
+  background: linear-gradient(180deg, #6e1f17, #3f0f0b); box-shadow: 0 6px 18px #000a; }
+.book b { display: block; font-size: 22px; color: #ffe0b0; line-height: 1.25; text-shadow: 0 2px 6px #000; }
+.book .ribbon { position: absolute; top: 0; left: 14px; width: 22px; height: 44px; background: var(--gold); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
+.book .newtag { position: absolute; top: 10px; right: 12px; font-weight: 800; color: #ffe0b0; letter-spacing: 1px; }
+.book .tri { position: absolute; left: 50%; bottom: -16px; transform: translateX(-50%); border: 18px solid transparent; border-bottom: 26px solid var(--gold); border-top: 0; }
+#hub-panel { padding: 22px 20px 14px; background: linear-gradient(180deg, #5a4a32e6, #3a2f20f2); border-top: 3px solid #0006; }
+#panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+#panel-head h2 { font-size: 28px; color: #fff3d0; text-shadow: 0 2px 8px #000; }
+#panel-head p { color: #f4e9cc; text-shadow: 0 1px 4px #000; }
+#chapters { display: flex; gap: 16px; padding: 16px 2px 14px; overflow-x: auto; }
+.tile { flex: 0 0 min(280px, 70vw); min-height: 168px; padding: 12px 14px; text-align: left; font: inherit; color: var(--text); cursor: pointer;
+  background: #000a; border: 1px solid #ffffff1c; border-radius: 6px; position: relative; display: flex; flex-direction: column; gap: 4px;
+  transition: transform .15s, border-color .15s, background .15s; }
+.tile:hover { transform: translateY(-5px); border-color: var(--gold); background: #000c; }
+.tile .no { font-size: 34px; font-weight: 700; color: #fff; line-height: 1; }
+.tile .st { position: absolute; top: 12px; right: 14px; font-size: 16px; font-weight: 700; color: #bbb; }
+.tile .st.clear { color: #c9a24a; } .tile .st.new { color: var(--gold); }
+.tile .tag { margin-top: 6px; font-size: 14px; letter-spacing: 1px; color: #c9a24a; }
+.tile .ttl { font-size: 22px; font-weight: 700; line-height: 1.25; }
+.tile.cleared { background: #000b; }
+#hub-progress { height: 10px; border-radius: 5px; background: #0006; overflow: hidden; }
+#bar { display: block; height: 100%; width: 0; background: #e8c05a; transition: width .5s; }
+#prog-text { margin-top: 6px; font-size: 13px; color: #f4e9cc; }
+#hub-foot { padding: 14px 22px; font-size: 30px; font-weight: 700; letter-spacing: 1px; color: #ffe0b0; background: #230a0a; text-shadow: 0 2px 8px #000; }
+@media (max-height: 700px) { #hub-books { min-height: 120px; } .book { width: 120px; height: 150px; padding-top: 40px; } .book b { font-size: 18px; } #hub-foot { font-size: 22px; padding: 8px 18px; } }
 
 /* ---------- ฉาก ---------- */
 #bg { position: absolute; inset: 0; background: #1a1424 center / cover no-repeat; transition: opacity .4s; }
 #bg.fade { opacity: 0; }
-#chars { position: absolute; inset: 0; pointer-events: none; }
+/* เอฟเฟคตื่นนอน (step { bg: ..., fx: 'wake' }): ลืมตา → กะพริบ → ภาพค่อยๆ ชัด */
+#bg.wake { animation: wakeUp 3.8s ease-out; }
+@keyframes wakeUp {
+  0% { filter: brightness(0) blur(12px); }
+  16% { filter: brightness(.5) blur(9px); }
+  27% { filter: brightness(.04) blur(9px); }
+  52% { filter: brightness(.85) blur(5px); }
+  100% { filter: none; }
+}
+#chars { position: absolute; inset: var(--bar) 0; pointer-events: none; overflow: hidden; z-index: 3; } /* ตัวละครอยู่ในกรอบระหว่างแถบดำ ส่วนที่เกินกรอบถูกตัด */
 .char {
-  position: absolute; bottom: 0; height: 88%; aspect-ratio: 3 / 5; transform: translateX(-50%);
-  background: center bottom / contain no-repeat; filter: drop-shadow(0 6px 18px #000a);
+  /* ภาพตัวละครถูกขยายใหญ่เกินกรอบแล้วยึดหัวไว้ด้านบน ส่วนล่างถูกตัด = มุมกล้องแบบครึ่งตัว (ถึงเอว/สะโพก) ปรับขนาดที่ --zoom */
+  position: absolute; top: 3%; height: var(--zoom, 190%); aspect-ratio: 0.55; transform: translateX(-50%);
+  background: center top / auto 100% no-repeat; filter: drop-shadow(0 6px 18px #000a);
   animation: charIn .4s ease-out;
 }
-.char[data-pos="left"] { left: 22%; } .char[data-pos="center"] { left: 50%; } .char[data-pos="right"] { left: 78%; }
+.char[data-pos="left"] { left: 20%; } .char[data-pos="center"] { left: 50%; } .char[data-pos="right"] { left: 80%; }
 .char.ph { /* ยังไม่มีรูป: กล่องแทนตัวละคร */
-  display: grid; place-items: end center; padding-bottom: 28%; font-size: 22px; color: #fff9;
+  top: auto; bottom: 8%; display: grid; place-items: end center; padding-bottom: 28%; font-size: 22px; color: #fff9;
   background: linear-gradient(180deg, #ffffff10, #ffffff22); border: 2px dashed #fff4; border-radius: 12px; height: 70%;
 }
 @keyframes charIn { from { opacity: 0; transform: translateX(-50%) translateY(14px); } }
-#topbar { position: absolute; top: 10px; right: 12px; display: flex; gap: 6px; z-index: 3; }
+.char { transition: filter .25s; }
+.char.dim { filter: brightness(.5) saturate(.8) drop-shadow(0 6px 18px #000a); } /* ตัวที่ไม่ได้พูดหม่นลง */
+
+/* Log: ย้อนอ่านบทสนทนา */
+#logpanel { position: absolute; inset: 0; z-index: 8; display: grid; place-items: center; padding: 3vh 3vw; background: #000b; backdrop-filter: blur(3px); }
+#logbox { width: min(860px, 100%); max-height: 100%; display: flex; flex-direction: column; background: #14101af5; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+#loghead { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid #ffffff1c; font-size: 18px; color: var(--gold); }
+#logbody { padding: 12px 18px 18px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--gold) #1b1026; }
+.lg { padding: 8px 0; line-height: 1.7; border-bottom: 1px solid #ffffff0d; }
+.lg b { display: block; font-size: 14px; color: var(--gold); }
+.lg .narr { color: #cfc7b5; font-style: italic; }
+.lg.choice { color: #ffe9b0; } .lg.card { color: #8fa1c8; font-size: 13px; letter-spacing: 1px; }
+.lg-empty { padding: 24px; text-align: center; color: #9b93a3; }
+
+/* การ์ดหัวข้อ (ปี / ชื่อบท) */
+#card { position: absolute; inset: 0; z-index: 7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  background: #05030bf2; cursor: pointer; opacity: 0; transition: opacity .5s; text-align: center; padding: 0 6vw; }
+#card.show { opacity: 1; }
+#card .c-main { font-size: clamp(30px, 6vw, 64px); font-weight: 700; letter-spacing: 3px; color: var(--gold); text-shadow: 0 4px 24px #000; }
+#card .c-sub { font-size: clamp(16px, 2.4vw, 26px); letter-spacing: 2px; color: #d8cdb4; }
+#topbar { position: absolute; top: 0; right: 12px; height: var(--bar); display: flex; align-items: center; gap: 6px; z-index: 5; } /* ปุ่มอยู่บนแถบดำด้านบน */
 
 /* ---------- กล่องข้อความ ---------- */
 #dialog {
-  position: absolute; left: 50%; bottom: 3vh; transform: translateX(-50%); z-index: 2;
+  position: absolute; left: 50%; bottom: calc(var(--bar) + 2vh); transform: translateX(-50%); z-index: 4;
   width: min(1000px, 94vw); min-height: 22vh; padding: 20px 28px 18px;
   background: var(--panel); border: 1px solid var(--line); border-radius: 12px; backdrop-filter: blur(4px); cursor: pointer;
 }
@@ -55,10 +133,10 @@ body { background: #0b0a10; color: var(--text); font-family: "Kanit", "Noto Sans
 @keyframes blink { 50% { opacity: .2; } }
 
 /* ---------- ตัวเลือก ---------- */
-#choices { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: #0006; }
+#choices { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: #0006; }
 #choices .vbtn { min-width: min(520px, 86vw); font-size: 18px; padding: 14px 24px; }
 
-#toast { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 5; padding: 6px 18px; border-radius: 999px;
+#toast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 9; padding: 6px 18px; border-radius: 999px;
   background: #000c; border: 1px solid var(--line); font-size: 14px; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

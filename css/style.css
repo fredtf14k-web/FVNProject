@@ -642,6 +642,30 @@ body.fx #end-title.draw { color: #cfd8e6; }
 @keyframes fxWinGlow { from { text-shadow: 0 0 10px #ffb80088; transform: scale(1); } to { text-shadow: 0 0 30px #ffd54a, 0 0 60px #ff9d0088; transform: scale(1.06); } }
 @keyframes fxLoseShake { 0% { transform: translateX(0); } 20% { transform: translateX(-9px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(3px); } 100% { transform: none; } }
 
+/* ===== ปุ่ม Action เด่นตามเทพของผู้เล่น (body[data-pgod] ตั้งจาก render() ใน ui.js) =====
+   กรอบ/เรืองแสงเป็นสีเดียวกับเทพที่ผู้เล่นใช้ → หาปุ่มคำสั่งเจอง่าย · --pg-ink = สีตัวอักษรบนพื้นสีเทพ */
+body { --pg: var(--creation); --pg-ink: #111; }
+body[data-pgod="life"] { --pg: var(--life); --pg-ink: #07140b; }
+body[data-pgod="destruction"] { --pg: var(--destruction); --pg-ink: #fff; }
+body[data-pgod="death"] { --pg: var(--death); --pg-ink: #fff; }
+#mode-bar { position: relative; padding: 6px 9px; border: 2px solid var(--pg); border-radius: 12px; background: color-mix(in srgb, var(--pg) 14%, #0009); box-shadow: 0 0 14px color-mix(in srgb, var(--pg) 45%, transparent); }
+#mode-bar::before { content: 'ACTION'; position: absolute; top: -9px; left: 12px; padding: 0 7px; border-radius: 4px; font-size: 10px; font-weight: 800; letter-spacing: 1.5px; background: var(--pg); color: var(--pg-ink); }
+.mode-btn, #btn-burn, #btn-heroes { border: 2px solid var(--pg); font-weight: 600; box-shadow: 0 0 8px color-mix(in srgb, var(--pg) 40%, transparent); }
+.mode-btn:hover:not(:disabled), #btn-burn:hover:not(:disabled), #btn-heroes:hover:not(:disabled) { background: color-mix(in srgb, var(--pg) 35%, var(--panel)); box-shadow: 0 0 14px var(--pg); }
+.mode-btn.active { background: var(--pg); color: var(--pg-ink); border-color: #fff; font-weight: 800; box-shadow: 0 0 16px var(--pg); }
+.mode-btn:disabled, #btn-burn:disabled, #btn-heroes:disabled { border-color: #ffffff2a; box-shadow: none; }
+#btn-phase.primary { background: var(--pg); border: 2px solid #fff; color: var(--pg-ink); font-weight: 800; box-shadow: 0 0 16px color-mix(in srgb, var(--pg) 70%, transparent); }
+#btn-phase.primary:hover:not(:disabled) { filter: brightness(1.12); background: var(--pg); }
+#btn-phase.primary:disabled { border-color: #ffffff2a; box-shadow: none; }
+#controls { padding: 6px; border: 2px solid color-mix(in srgb, var(--pg) 65%, transparent); border-radius: 12px; background: color-mix(in srgb, var(--pg) 8%, transparent); }
+/* กล่องปุ่มมุมขวาล่างสูงเท่าการ์ดมือพอดี (ใช้ค่า clamp เดียวกับ #hand .magic-card) ไม่ดันโซนล่างให้สูงกว่าการ์ด */
+#controls { box-sizing: border-box; height: clamp(120px, 20vh, 172px); min-width: 176px; gap: 4px; justify-content: space-between; }
+#controls .btn { flex: 1; min-height: 0; padding: 0 10px; font-size: 12px; }
+#energy-box { flex: none; font-size: 13px; line-height: 1.1; padding: 1px 0; }
+#energy-box b { font-size: 18px; }
+body.fx #mode-bar:not(.hidden) { animation: fxActionPulse 1.4s ease-out 2; } /* กลางเฟส Battle แถบ Action เด้งแสงเรียกสายตา 2 รอบ */
+@keyframes fxActionPulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--pg) 80%, transparent); } 100% { box-shadow: 0 0 0 22px transparent; } }
+
 /* แถบผู้เล่น + ปุ่มคำสั่ง Battle อยู่แถวเดียวกัน (ความสูงคงที่ ไม่ขยาย-หดตามเฟส) */
 .side-row { display: flex; align-items: center; gap: 12px; flex-wrap: nowrap; min-height: 40px; border-top: 1px solid var(--line); padding-top: 4px; }
 .side-row .side-bar { border-top: 0; padding-top: 0; flex: none; }

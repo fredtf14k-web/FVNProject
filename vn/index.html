@@ -3,46 +3,74 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Four Gods — Visual Novel</title>
+<title>Four Gods — Story Mode</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
 <div id="vn">
 
-  <!-- หน้าเมนู -->
-  <section id="title" class="screen">
-    <h1>Four Gods</h1>
-    <p class="sub">Visual Novel</p>
-    <button id="btn-new" class="vbtn">เริ่มเรื่องใหม่</button>
-    <button id="btn-continue" class="vbtn" disabled>เล่นต่อ</button>
-    <a class="vbtn ghost" href="../index.html">🏠 กลับหน้าหลัก</a>
+  <!-- หน้าเลือกตอน: เลือกเล่นตอนไหนก็ได้ (รวม Prologue) -->
+  <section id="hub" class="screen">
+    <header id="hub-top">
+      <a class="vbtn" href="../index.html">🏠 หน้าหลัก</a>
+      <button id="btn-loadsave" class="vbtn" type="button" disabled>📂 โหลดเซฟ</button>
+      <div id="hub-era"><span id="era"></span><i class="vsep"></i><span id="next-info"></span></div>
+      <button id="btn-continue" class="vbtn gold" type="button">▶ เล่นต่อ</button>
+    </header>
+
+    <div id="hub-books">
+      <div class="book">
+        <span class="ribbon"></span><span id="book-new" class="newtag">NEW!</span>
+        <b id="book-title"></b><i class="tri"></i>
+      </div>
+    </div>
+
+    <div id="hub-panel">
+      <div id="panel-head"><h2 id="panel-title"></h2><p id="panel-note"></p></div>
+      <div id="chapters"></div>
+      <div id="hub-progress"><i id="bar"></i></div>
+      <p id="prog-text"></p>
+    </div>
+    <footer id="hub-foot">โหมดเนื้อเรื่อง</footer>
   </section>
 
   <!-- ฉากเล่นเรื่อง -->
   <section id="stage" class="screen hidden">
     <div id="bg"></div>
     <div id="chars"></div>
+    <div id="chtitle"></div>
     <div id="topbar">
+      <button id="btn-log" class="vbtn small" title="ย้อนอ่านบทสนทนา (กด L)">📜 Log</button>
       <button id="btn-save" class="vbtn small">💾 เซฟ</button>
       <button id="btn-load" class="vbtn small">📂 โหลด</button>
-      <button id="btn-menu" class="vbtn small">☰ เมนู</button>
+      <button id="btn-menu" class="vbtn small">☰ เลือกตอน</button>
     </div>
+    <canvas id="dust" aria-hidden="true"></canvas>
     <div id="dialog">
       <div id="name"></div>
       <div id="text"></div>
       <span id="next">▼</span>
     </div>
     <div id="choices" class="hidden"></div>
-    <div id="toast" class="hidden"></div>
+    <div id="card" class="hidden"></div>
+    <div id="logpanel" class="hidden">
+      <div id="logbox">
+        <div id="loghead"><b>📜 บันทึกบทสนทนา</b><button id="log-close" class="vbtn small" type="button">✕ ปิด</button></div>
+        <div id="logbody"></div>
+      </div>
+    </div>
   </section>
 
+  <div id="toast" class="hidden"></div>
 </div>
 
-<!-- ข้อมูลเรื่อง (แก้บทที่ story/ ไม่ต้องแตะ engine.js) -->
-<script src="story/chapter1.js"></script>
-<script src="engine.js"></script>
+<!-- ข้อมูลเรื่อง (เขียนบทที่ story/ ไม่ต้องแตะ engine.js) -->
+<script src="story/story.js?v=23"></script>
+<script src="story/prologue.js?v=23"></script>
+<script src="story/chapter1.js?v=23"></script>
+<script src="engine.js?v=23"></script>
 </body>
 </html>

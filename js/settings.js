@@ -37,7 +37,7 @@ const SETTINGS = (() => {
       ${row('ตัวนับเวลาต่อเฟส', 'ปิดแล้วคิดนานเท่าไรก็ได้ (เลือกเด็ค/เลือกเทพยังมีเวลา)', seg('timer', ONOFF))}
       ${row('เสียงเอฟเฟค', 'เสียงประกอบการต่อสู้ ไพ่ และปุ่ม · เลื่อนเพื่อปรับความดัง', `<div class="ctl">${seg('sound', ONOFF)}${slider('volume', 'ระดับเสียงเอฟเฟค')}</div>`)}
       ${row('เพลงประกอบ', 'เพลงหน้า Home และระหว่างเล่นเกม · เลื่อนเพื่อปรับความดัง', `<div class="ctl">${seg('music', ONOFF)}${slider('musicVol', 'ระดับเพลง')}</div>`)}
-      ${opts.clearSave ? row('ข้อมูลเซฟ', 'ล้างเซฟเนื้อเรื่อง (Story)', '<div class="seg"><button id="btn-clear" type="button">ล้างเซฟ</button></div>') : ''}
+      ${opts.clearSave ? row('ข้อมูลเซฟ', 'ล้างเซฟและความคืบหน้าโหมดเนื้อเรื่อง (Story)', '<div class="seg"><button id="btn-clear" type="button">ล้างเซฟ</button></div>') : ''}
       <p id="set-note" class="note">การตั้งค่าบันทึกอัตโนมัติ</p>
       <button id="set-close" class="mbtn small btn" type="button">ปิด</button></div>`;
     document.body.appendChild(el);
